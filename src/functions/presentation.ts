@@ -1,0 +1,46 @@
+import type { Presentation } from '../types/presentation.js'
+import type { Slide } from '../types/slide.js'
+
+function generateId(): string {
+  const timestamp = Date.now().toString(36)
+  const randomPart = Math.random().toString(36).substring(2, 8)
+  return `${timestamp}-${randomPart}`
+}
+
+function createPresentation(name: string): Presentation {
+  const firstSlide: Slide = {
+    id: generateId(),
+    name: 'Слайд 1',
+    background: { type: 'none' },
+    objects: [],
+  }
+
+  return {
+    id: generateId(),
+    name,
+    slides: [firstSlide],
+  }
+}
+
+function updatePresentationName(
+  presentation: Presentation,
+  name: string,
+): Presentation {
+  return { ...presentation, name }
+}
+
+function savePresentation(presentation: Presentation): string {
+  return JSON.stringify(presentation, null, 2)
+}
+
+function loadPresentation(json: string): Presentation {
+  return JSON.parse(json) as Presentation
+}
+
+export {
+  createPresentation,
+  generateId,
+  updatePresentationName,
+  savePresentation,
+  loadPresentation,
+}
